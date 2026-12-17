@@ -71,9 +71,12 @@ export async function POST(request) {
 
     const apiKey = process.env.OPENROUTER_API_KEY;
 
-    // NVIDIA utama dan cadangan
+    // Model utama dari Environment Variables Vercel
+    const primaryModel = process.env.OPENROUTER_MODEL;
+
+    // Model NVIDIA utama dan cadangan
     const models = [
-      "nvidia/nemotron-3-ultra-550b-a55b:free",
+      primaryModel || "nvidia/nemotron-3-ultra-550b-a55b:free",
       "nvidia/nemotron-3.5-super-vl:free"
     ];
 
